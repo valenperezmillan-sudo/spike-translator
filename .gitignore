@@ -1,0 +1,16 @@
+# Secretos — NUNCA subir la API key
+.env
+*.env
+!.env.example
+
+# Build del spike
+spike/build/
+
+# macOS
+.DS_Store
+
+# Swift / Xcode
+*.swiftmodule
+*.swiftdoc
+DerivedData/
+*.xcuserstate
