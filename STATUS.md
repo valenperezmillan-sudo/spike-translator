@@ -1,74 +1,74 @@
 # STATUS — SpikeTranslator
 
-**Última actualización:** 2026-06-03
-**Fase actual:** Fase 0 (spike) — validada y consolidada. No es producto aún.
+**Last updated:** 2026-08-04
+**Current phase:** Phase 0 (spike) — validated and consolidated. Not a product yet.
 
-## Qué hace hoy
+## What it does today
 
-App nativa macOS que vive en la barra de menú (icono 🔤). Atajo global **⌥⌘T**:
-captura la selección de la app activa por simulación de ⌘C, envía el texto a
-Claude (modelo `claude-haiku-4-5`) y pega el resultado in-situ. Detecta idioma
-automáticamente: ES→EN traduce, EN→EN corrige/mejora.
+Native macOS app that lives in the menu bar (🔤 icon). Global shortcut **⌥⌘T**:
+captures the selection from the active app by simulating ⌘C, sends the text to
+Claude (model `claude-haiku-4-5`), and pastes the result in place. Detects the
+language automatically: any non-English language → English (translates),
+English → English (corrects/improves).
 
-## Cobertura vs PRD
+## Coverage vs PRD
 
-| Req | Descripción | Estado |
+| Req | Description | Status |
 |-----|-------------|--------|
-| RF1 | Atajo global configurable | 🟡 fijo (⌥⌘T), no configurable |
-| RF2 | Captura de selección | ✅ vía portapapeles |
-| RF3 | Detección de idioma | ✅ vía prompt al LLM |
-| RF4 | Traducción ES⇄EN | ✅ |
-| RF5 | Corrección ortográfica/gramatical | ✅ |
-| RF6 | Popup flotante con preview | ❌ aplazado (modo instantáneo en su lugar) |
-| RF7 | Reemplazar in-situ | ✅ |
-| RF8 | App en barra de menú | ✅ |
-| RF9 | API key segura (Keychain) | ✅ + lectura desde `~/.spiketranslator.env` |
-| RF10 | Selector de tono | ❌ |
-| RF11 | Variantes de resultado | ❌ |
-| RF12 | Scratchpad sin selección | ❌ |
-| RF13 | Modo instantáneo | ✅ (de facto, único modo hoy) |
+| RF1 | Configurable global shortcut | 🟡 fixed (⌥⌘T), not configurable |
+| RF2 | Selection capture | ✅ via clipboard |
+| RF3 | Language detection | ✅ via LLM prompt |
+| RF4 | Translation to English (any language) | ✅ |
+| RF5 | Spelling/grammar correction | ✅ |
+| RF6 | Floating popup with preview | ❌ deferred (instant mode instead) |
+| RF7 | Replace in place | ✅ |
+| RF8 | Menu bar app | ✅ |
+| RF9 | Secure API key (Keychain) | ✅ + reads from `~/.spiketranslator.env` |
+| RF10 | Tone selector | ❌ |
+| RF11 | Result variants | ❌ |
+| RF12 | Scratchpad with no selection | ❌ |
+| RF13 | Instant mode | ✅ (de facto, the only mode today) |
 
-## Estructura
+## Structure
 
 ```
 .
-├── PRD.md                      Visión, requisitos, roadmap
+├── PRD.md                      Vision, requirements, roadmap
 ├── README.md                   Quick start
-├── STATUS.md                   Este archivo
-├── HANDOFF.md                  Próximos pasos y contexto para retomar
-├── .env.example                Plantilla; el archivo real va en ~/.spiketranslator.env
+├── STATUS.md                   This file
+├── HANDOFF.md                  Next steps and context to resume
+├── .env.example                Template; the real file lives in ~/.spiketranslator.env
 ├── .gitignore
 └── spike/
-    ├── Sources/main.swift      Todo el código (~400 líneas)
-    ├── build.sh                Compila + instala en /Applications
-    └── create-codesign-cert.sh Crea cert autofirmado (one-time setup)
+    ├── Sources/main.swift      All the code (~400 lines)
+    ├── build.sh                Builds + installs to /Applications
+    └── create-codesign-cert.sh Creates a self-signed cert (one-time setup)
 ```
 
-## Estado operacional
+## Operational state
 
-- **Instalada en:** `/Applications/SpikeTranslator.app` (estable, fuera de Google Drive).
-- **Firma:** certificado autofirmado `SpikeTranslator Dev` en el llavero `login`.
-  Por eso el permiso de Accesibilidad **persiste entre rebuilds**.
-- **API key:** se lee de `~/.spiketranslator.env` y se cachea en Keychain (service `com.valentina.spiketranslator`).
-- **Logs:** `~/Library/Logs/SpikeTranslator.log` (timestamped, escribe en cada paso).
-- **Autoarranque:** configurable manualmente en Ajustes ▸ General ▸ Login Items.
+- **Installed at:** `/Applications/SpikeTranslator.app` (stable, outside Google Drive).
+- **Signature:** self-signed certificate `SpikeTranslator Dev` in the `login` keychain.
+  That's why the Accessibility permission **persists across rebuilds**.
+- **API key:** read from `~/.spiketranslator.env` and cached in the Keychain (service `com.valentina.spiketranslator`).
+- **Logs:** `~/Library/Logs/SpikeTranslator.log` (timestamped, writes at every step).
+- **Auto-start:** configured manually in Settings ▸ General ▸ Login Items.
 
-## Feedback al usuario
+## User feedback
 
-- **Mientras traduce:** icono de la barra de menú pasa de 🔤 → ⏳ → 🔤.
-- **En error:** HUD flotante en la zona superior de la pantalla durante ~3.5s
-  con el mensaje del error.
-- **En éxito:** el texto se sustituye in-situ (esa ES la confirmación).
+- **While translating:** the menu bar icon goes 🔤 → ⏳ → 🔤.
+- **On error:** floating HUD near the top of the screen for ~3.5s with the error message.
+- **On success:** the text is replaced in place (that IS the confirmation).
 
-## Bugs y limitaciones conocidos
+## Known bugs and limitations
 
-Ver [HANDOFF.md](HANDOFF.md) para la lista priorizada.
+See [HANDOFF.md](HANDOFF.md) for the prioritized list.
 
-- **Selección vacía traduce el portapapeles previo.** Si pulsas ⌥⌘T sin nada
-  seleccionado, la app toma el último contenido del portapapeles y lo traduce.
-  Debería detectar "no hubo selección" y mostrar el HUD de error.
-- **No hay onboarding.** Instalación en frío requiere conocer los pasos.
-- **Sin preview** del resultado antes de aceptar (decisión consciente de aplazar RF6).
-- **Sin streaming** del LLM — el usuario espera 1-3s sin texto parcial.
-- **Sin tests** automatizados.
-- **Hotkey ⌥⌘T no configurable** desde la app.
+- **Empty selection used to translate the previous clipboard.** Fixed: the app
+  now detects "no selection" (clipboard `changeCount` unchanged) and shows the
+  error HUD instead of translating stale clipboard content.
+- **No onboarding.** A cold install requires knowing the steps.
+- **No preview** of the result before accepting (a conscious decision to defer RF6).
+- **No LLM streaming** — the user waits 1-3s with no partial text.
+- **No automated tests.**
+- **Hotkey ⌥⌘T not configurable** from the app.

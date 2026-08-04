@@ -1,91 +1,92 @@
 # SpikeTranslator
 
-Asistente de traducción y redacción para macOS. Desde **cualquier** app (Slack,
-Mail, Google Docs, Notion…), seleccionas texto, pulsas un atajo global y lo
-traduce/mejora al instante usando Claude.
+A translation and writing assistant for macOS. From **any** app (Slack, Mail,
+Google Docs, Notion…), you select text, press a global shortcut, and it
+translates/improves it instantly using Claude.
 
-- Escribes en **español** → lo convierte a inglés natural y pulido.
-- Escribes en **inglés** → corrige ortografía/gramática y lo hace sonar nativo.
+- Write in **any language** (Spanish, Polish, Filipino, French…) → it converts
+  the text to natural, polished English.
+- Write in **English** → it fixes spelling/grammar and makes it sound native.
 
-## Estado
+## Status
 
-Spike de validación (Fase 0) **funcionando**: captura de texto en cualquier app
-vía portapapeles + atajo global, con traducción real vía Claude API. Ver
-[PRD.md](PRD.md) para la visión completa del producto y el roadmap.
+Validation spike (Phase 0) **working**: text capture in any app via the
+clipboard + a global shortcut, with real translation via the Claude API. See
+[PRD.md](PRD.md) for the full product vision and roadmap.
 
-## Requisitos
+## Requirements
 
 - macOS 13+
-- Swift (incluido en las Command Line Tools de Xcode)
-- Una API key de Anthropic (https://console.anthropic.com)
+- Swift (included with the Xcode Command Line Tools)
+- An Anthropic API key (https://console.anthropic.com)
 
-## Configuración
+## Setup
 
-1. Copia la plantilla de configuración a tu HOME (la app lee la key desde ahí):
+1. Copy the config template to your HOME (the app reads the key from there):
    ```
    cp .env.example ~/.spiketranslator.env
-   # edita ~/.spiketranslator.env y pega tu key real (ANTHROPIC_API_KEY=sk-ant-...)
+   # edit ~/.spiketranslator.env and paste your real key (ANTHROPIC_API_KEY=sk-ant-...)
    ```
-2. Compila e instala la app (esto la pone en `/Applications`):
+2. Build and install the app (this places it in `/Applications`):
    ```
    cd spike && ./build.sh
    ```
-3. Lánzala:
+3. Launch it:
    ```
    open /Applications/SpikeTranslator.app
    ```
-4. Concede el permiso de **Accesibilidad** cuando macOS lo pida
-   (Ajustes del Sistema → Privacidad y Seguridad → Accesibilidad). Reinicia
-   la app tras conceder el permiso.
-5. *(Opcional)* Añade SpikeTranslator a **Ajustes ▸ General ▸ Login Items**
-   para que arranque sola al iniciar sesión.
+4. Grant the **Accessibility** permission when macOS asks for it
+   (System Settings → Privacy & Security → Accessibility). Restart the app
+   after granting the permission.
+5. *(Optional)* Add SpikeTranslator to **Settings ▸ General ▸ Login Items**
+   so it starts automatically on login.
 
-## Uso
+## Usage
 
-Selecciona texto en cualquier app y pulsa **⌥⌘T** (Option + Command + T).
-El texto seleccionado se reemplaza por la versión traducida/corregida.
+Select text in any app and press **⌥⌘T** (Option + Command + T).
+The selected text is replaced with the translated/corrected version.
 
-Mientras procesa, el icono de la barra de menú cambia a ⏳. Si hay un error,
-aparece un HUD flotante breve con el motivo.
+While processing, the menu bar icon changes to ⏳. If there's an error, a brief
+floating HUD appears with the reason.
 
-## Logs y diagnóstico
+## Logs and diagnostics
 
-Todo lo que hace la app se registra con timestamp en
-`~/Library/Logs/SpikeTranslator.log`. Para verlo en vivo:
+Everything the app does is logged with a timestamp to
+`~/Library/Logs/SpikeTranslator.log`. To watch it live:
 
 ```
 tail -f ~/Library/Logs/SpikeTranslator.log
 ```
 
-Desde el menú del icono 🔤 puedes:
-- **Probar ahora**: dispara el round-trip sin atajo (útil si ⌥⌘T no parece responder).
-- **Abrir log** / **Mostrar log en Finder**.
+From the 🔤 menu bar icon you can:
+- **Test now**: fires the round-trip without the shortcut (useful if ⌥⌘T doesn't seem to respond).
+- **Open log** / **Show log in Finder**.
 
-## Si pierdes el permiso de Accesibilidad tras un rebuild
+## If you lose the Accessibility permission after a rebuild
 
-Pasa porque la firma ad-hoc cambia. Recipe:
+This happens because the ad-hoc signature changes. Recipe:
 ```
 pkill -x SpikeTranslator
 tccutil reset Accessibility com.valentina.spiketranslator
 open /Applications/SpikeTranslator.app
-# concede el permiso cuando aparezca el diálogo, luego:
+# grant the permission when the dialog appears, then:
 pkill -x SpikeTranslator
 open /Applications/SpikeTranslator.app
 ```
 
-## Estructura
+## Structure
 
 ```
 .
-├── PRD.md                 Documento de producto (visión, requisitos, roadmap)
+├── PRD.md                 Product document (vision, requirements, roadmap)
 ├── spike/
-│   ├── Sources/main.swift Código del spike
-│   └── build.sh           Compila y empaqueta la .app
-├── .env.example           Plantilla de configuración (sin secretos)
+│   ├── Sources/main.swift Spike source code
+│   └── build.sh           Builds and packages the .app
+├── .env.example           Config template (no secrets)
 └── .gitignore
 ```
 
-## Seguridad
+## Security
 
-La API key se lee de `.env` (ignorado por git) o del Keychain de macOS.
-**Nunca** subas tu `.env` con la key real a un repositorio.
+The API key is read from `.env` (git-ignored) or from the macOS Keychain.
+**Never** commit your `.env` with the real key to a repository.
