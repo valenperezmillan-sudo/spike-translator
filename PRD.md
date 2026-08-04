@@ -1,162 +1,163 @@
-# PRD — Asistente de Traducción y Redacción Global (macOS)
+# PRD — Global Translation and Writing Assistant (macOS)
 
-**Autor:** Valentina Perez
-**Fecha:** 2026-05-26
-**Estado:** Borrador v1
-**Plataforma:** macOS (app nativa)
-
----
-
-## 1. Resumen ejecutivo
-
-Una app nativa de macOS que vive en la barra de menú y se activa con un atajo
-de teclado global. Desde **cualquier** aplicación donde estés escribiendo
-(Slack, Mail, Google Docs, Notion, navegador, etc.), seleccionas texto, pulsas
-el atajo y aparece un popup flotante que:
-
-1. **Detecta el idioma** (español o inglés) automáticamente.
-2. **Traduce** ES⇄EN.
-3. **Mejora la redacción** y corrige ortografía/gramática.
-4. **Ajusta el tono** (formal / casual) según el contexto.
-5. **Reemplaza el texto in-situ** o lo copia al portapapeles con un clic.
-
-El motor de inteligencia es un **LLM (Claude API)**, que hace traducción +
-corrección + mejora de estilo + ajuste de tono en una sola pasada.
+**Author:** Valentina Perez
+**Date:** 2026-05-26
+**Status:** Draft v1
+**Platform:** macOS (native app)
 
 ---
 
-## 2. Problema y motivación
+## 1. Executive summary
 
-Como hablante bilingüe que escribe a diario en español e inglés en muchas
-herramientas distintas, hoy el flujo es fragmentado:
+A native macOS app that lives in the menu bar and is activated with a global
+keyboard shortcut. From **any** application where you're writing (Slack, Mail,
+Google Docs, Notion, browser, etc.), you select text, press the shortcut, and a
+floating popup appears that:
 
-- Copiar texto → abrir DeepL/Google Translate/ChatGPT → pegar → traducir →
-  copiar resultado → volver a la app → pegar. Mucha fricción.
-- Las traducciones automáticas suenan robóticas y no ajustan tono.
-- Al escribir en inglés (no nativo) quedan errores sutiles que un traductor
-  no corrige.
-- No hay una solución única que funcione **en todas las apps** del escritorio,
-  no solo en el navegador.
+1. **Detects the language** automatically.
+2. **Translates** any language into English (and can translate English into
+   another target language).
+3. **Improves the writing** and fixes spelling/grammar.
+4. **Adjusts the tone** (formal / casual) based on context.
+5. **Replaces the text in place** or copies it to the clipboard with one click.
 
-**Objetivo:** eliminar el copia-pega entre herramientas. Traducir y pulir texto
-sin salir de donde estás escribiendo.
+The intelligence engine is an **LLM (Claude API)**, which does translation +
+correction + style improvement + tone adjustment in a single pass.
 
 ---
 
-## 3. Usuarios y casos de uso
+## 2. Problem and motivation
 
-**Usuario principal:** profesional bilingüe (ES nativo, EN fluido) que se
-comunica en ambos idiomas en entornos de trabajo.
+As a bilingual speaker who writes daily in Spanish and English across many
+different tools, today the flow is fragmented:
 
-### Casos de uso (todos en alcance)
+- Copy text → open DeepL/Google Translate/ChatGPT → paste → translate → copy the
+  result → go back to the app → paste. Lots of friction.
+- Machine translations sound robotic and don't adjust tone.
+- When writing in English (non-native) subtle errors remain that a translator
+  doesn't fix.
+- There's no single solution that works **across all desktop apps**, not just
+  in the browser.
 
-| # | Caso | Ejemplo | Acción esperada |
+**Goal:** eliminate copy-pasting between tools. Translate and polish text
+without leaving where you're writing.
+
+---
+
+## 3. Users and use cases
+
+**Primary user:** bilingual professional (native ES, fluent EN) who communicates
+in both languages in work environments.
+
+### Use cases (all in scope)
+
+| # | Case | Example | Expected action |
 |---|------|---------|-----------------|
-| UC1 | **Escribo en ES → enviar en EN** | Redacto un email cómodo en español | Traducir a inglés pulido y natural |
-| UC2 | **Escribo en EN → mejorar/corregir** | Escribo en inglés como no-nativo | Corregir errores y que suene nativo |
-| UC3 | **Recibo en EN → entender en ES** | Me llega un mensaje en inglés | Traducir a español claro |
-| UC4 | **Ajustar tono** | Borrador informal para un email formal | Reescribir con el registro adecuado |
+| UC1 | **Write in ES → send in EN** | Draft an email comfortably in Spanish | Translate to polished, natural English |
+| UC2 | **Write in EN → improve/correct** | Write in English as a non-native | Fix errors and make it sound native |
+| UC3 | **Receive in EN → understand in ES** | An English message arrives | Translate to clear Spanish |
+| UC4 | **Adjust tone** | Informal draft for a formal email | Rewrite with the right register |
 
 ---
 
-## 4. Experiencia de usuario (flujo principal)
+## 4. User experience (main flow)
 
 ```
-1. Estoy escribiendo en cualquier app (ej. Slack).
-2. Selecciono el texto que quiero traducir/mejorar.
-3. Pulso el atajo global (ej. ⌥ + T).
-4. Aparece un popup flotante junto al cursor con:
-   - El idioma detectado.
-   - Una o varias variantes de resultado.
-   - Botones de acción: [Traducir] [Mejorar] [Tono ▾].
-5. Reviso el resultado y elijo:
-   - "Reemplazar"  → sustituye el texto seleccionado in-situ.
-   - "Copiar"      → al portapapeles.
-6. El popup se cierra. Sigo escribiendo.
+1. I'm writing in any app (e.g. Slack).
+2. I select the text I want to translate/improve.
+3. I press the global shortcut (e.g. ⌥ + T).
+4. A floating popup appears next to the cursor with:
+   - The detected language.
+   - One or more result variants.
+   - Action buttons: [Translate] [Improve] [Tone ▾].
+5. I review the result and choose:
+   - "Replace"  → replaces the selected text in place.
+   - "Copy"     → to the clipboard.
+6. The popup closes. I keep writing.
 ```
 
-### Variantes de interacción
+### Interaction variants
 
-- **Sin selección de texto:** el atajo abre una ventana de "scratchpad" donde
-  escribo o pego texto y obtengo el resultado.
-- **Modo rápido:** un segundo atajo (ej. ⌥⇧T) traduce-y-reemplaza directamente
-  sin mostrar el popup (para usuarios avanzados que confían en el resultado).
-- **Selección de dirección:** por defecto auto-detecta; opción manual para
-  forzar ES→EN o EN→ES.
-- **Selector de tono:** Formal / Neutral / Casual, recordando la preferencia
-  por app cuando sea posible.
+- **No text selected:** the shortcut opens a "scratchpad" window where I type or
+  paste text and get the result.
+- **Fast mode:** a second shortcut (e.g. ⌥⇧T) translates-and-replaces directly
+  without showing the popup (for power users who trust the result).
+- **Direction selection:** auto-detect by default; a manual option to force
+  a specific direction.
+- **Tone selector:** Formal / Neutral / Casual, remembering the preference
+  per app when possible.
 
 ---
 
-## 5. Requisitos funcionales
+## 5. Functional requirements
 
 ### Must-have (MVP)
 
-- **RF1** — Atajo de teclado global configurable que funciona en cualquier app.
-- **RF2** — Capturar el texto seleccionado en la app activa.
-- **RF3** — Detección automática de idioma (ES / EN).
-- **RF4** — Traducción ES⇄EN vía LLM con calidad natural.
-- **RF5** — Corrección ortográfica y gramatical.
-- **RF6** — Popup flotante posicionado cerca del cursor/selección.
-- **RF7** — Reemplazar texto in-situ (pegar sobre la selección) y/o copiar.
-- **RF8** — App en barra de menú con acceso a ajustes.
-- **RF9** — Configuración de API key (Claude) almacenada de forma segura.
+- **RF1** — Configurable global keyboard shortcut that works in any app.
+- **RF2** — Capture the selected text in the active app.
+- **RF3** — Automatic language detection.
+- **RF4** — Translation to English (from any language) via LLM with natural quality.
+- **RF5** — Spelling and grammar correction.
+- **RF6** — Floating popup positioned near the cursor/selection.
+- **RF7** — Replace text in place (paste over the selection) and/or copy.
+- **RF8** — Menu bar app with access to settings.
+- **RF9** — API key configuration (Claude) stored securely.
 
 ### Should-have (post-MVP)
 
-- **RF10** — Ajuste de tono (formal/neutral/casual).
-- **RF11** — Múltiples variantes de resultado para elegir.
-- **RF12** — Scratchpad cuando no hay texto seleccionado.
-- **RF13** — Modo "traducir y reemplazar" instantáneo (sin popup).
-- **RF14** — Historial de las últimas traducciones.
-- **RF15** — Glosario/términos personalizados (ej. nombres propios, jerga).
+- **RF10** — Tone adjustment (formal/neutral/casual).
+- **RF11** — Multiple result variants to choose from.
+- **RF12** — Scratchpad when no text is selected.
+- **RF13** — Instant "translate and replace" mode (no popup).
+- **RF14** — History of the last translations.
+- **RF15** — Custom glossary/terms (e.g. proper nouns, jargon).
 
-### Nice-to-have (futuro)
+### Nice-to-have (future)
 
-- **RF16** — Soporte de más idiomas además de ES/EN.
-- **RF17** — Perfiles de estilo por app (Slack = casual, Mail = formal).
-- **RF18** — Atajos de texto/snippets reutilizables.
-- **RF19** — Modo offline con modelo local (privacidad).
-
----
-
-## 6. Requisitos no funcionales
-
-- **Rendimiento:** resultado visible en < 2-3 s para textos cortos (streaming
-  del LLM para mostrar el resultado a medida que llega).
-- **Privacidad:** el texto se envía a la API del LLM; debe comunicarse
-  claramente. API key guardada en el **Keychain** de macOS, nunca en texto plano.
-- **Fiabilidad:** manejo de errores de red/API con mensaje claro y opción de
-  reintentar; no perder el texto original.
-- **Footprint:** consumo de memoria/CPU bajo en reposo (app en barra de menú).
-- **Compatibilidad:** macOS reciente (definir versión mínima, ej. macOS 13+).
+- **RF16** — Support for target languages other than English.
+- **RF17** — Per-app style profiles (Slack = casual, Mail = formal).
+- **RF18** — Reusable text snippets.
+- **RF19** — Offline mode with a local model (privacy).
 
 ---
 
-## 7. Diseño técnico
+## 6. Non-functional requirements
 
-### 7.1 Arquitectura general
+- **Performance:** result visible in < 2-3s for short texts (LLM streaming to
+  show the result as it arrives).
+- **Privacy:** text is sent to the LLM API; this must be clearly communicated.
+  API key stored in the macOS **Keychain**, never in plain text.
+- **Reliability:** handle network/API errors with a clear message and a retry
+  option; never lose the original text.
+- **Footprint:** low memory/CPU consumption at rest (menu bar app).
+- **Compatibility:** recent macOS (define minimum version, e.g. macOS 13+).
+
+---
+
+## 7. Technical design
+
+### 7.1 General architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  App nativa macOS (Swift / SwiftUI + AppKit)             │
+│  Native macOS app (Swift / SwiftUI + AppKit)             │
 │                                                           │
 │  ┌────────────┐   ┌──────────────┐   ┌────────────────┐  │
-│  │ Menu bar   │   │ Global hotkey │   │ Popup flotante │  │
-│  │ (status    │   │ (Carbon/      │   │ (NSPanel       │  │
-│  │  item)     │   │  HotKey)      │   │  flotante)     │  │
+│  │ Menu bar   │   │ Global hotkey │   │ Floating popup │  │
+│  │ (status    │   │ (Carbon/      │   │ (floating      │  │
+│  │  item)     │   │  HotKey)      │   │  NSPanel)      │  │
 │  └────────────┘   └──────────────┘   └────────────────┘  │
 │         │                │                    │           │
 │         └────────────────┴────────────────────┘           │
 │                          │                                │
 │              ┌───────────▼────────────┐                   │
-│              │ Captura de texto:       │                   │
+│              │ Text capture:           │                   │
 │              │ Accessibility API (AX)  │                   │
 │              │ + fallback ⌘C/⌘V        │                   │
 │              └───────────┬─────────────┘                  │
 │                          │                                │
 │              ┌───────────▼────────────┐                   │
-│              │ Cliente LLM (Claude)    │                   │
+│              │ LLM client (Claude)     │                   │
 │              │ + prompt + streaming    │                   │
 │              └─────────────────────────┘                  │
 └─────────────────────────────────────────────────────────┘
@@ -166,120 +167,118 @@ comunica en ambos idiomas en entornos de trabajo.
                   └─────────────────┘
 ```
 
-### 7.2 Captura y reemplazo de texto (el reto clave)
+### 7.2 Text capture and replacement (the key challenge)
 
-Para funcionar en **todas** las apps hay dos mecanismos, en orden de preferencia:
+To work across **all** apps there are two mechanisms, in order of preference:
 
-1. **Accessibility API (AXUIElement):** lee el texto seleccionado y el campo de
-   foco directamente. Es lo más limpio pero no todas las apps lo exponen bien.
-2. **Fallback por portapapeles:** simular ⌘C para capturar la selección, hacer
-   la operación, y simular ⌘V para reemplazar (preservando y restaurando el
-   contenido previo del portapapeles).
+1. **Accessibility API (AXUIElement):** reads the selected text and the focused
+   field directly. It's the cleanest but not all apps expose it well.
+2. **Clipboard fallback:** simulate ⌘C to capture the selection, do the
+   operation, and simulate ⌘V to replace it (preserving and restoring the
+   previous clipboard content).
 
-> **Permisos:** la app requiere que el usuario conceda permisos de
-> **Accesibilidad** en Ajustes del Sistema → Privacidad y Seguridad. Esto es
-> obligatorio para hotkeys globales y captura de texto. Hay que diseñar un buen
-> onboarding que guíe este paso.
+> **Permissions:** the app requires the user to grant **Accessibility**
+> permissions in System Settings → Privacy & Security. This is mandatory for
+> global hotkeys and text capture. A good onboarding must guide this step.
 
-### 7.3 Motor LLM
+### 7.3 LLM engine
 
-- **Modelo:** Claude (ej. `claude-haiku-4-5` para latencia baja y costo bajo en
-  textos cortos; `claude-sonnet-4-6` si se prioriza calidad).
-- **Una sola llamada** resuelve traducir + corregir + mejorar + tono mediante un
-  prompt bien diseñado que recibe: texto, dirección (auto/forzada), tono.
-- **Streaming** para mostrar el resultado a medida que se genera.
-- **Prompt caching** para la parte estática del system prompt (reduce costo y
-  latencia en llamadas repetidas).
+- **Model:** Claude (e.g. `claude-haiku-4-5` for low latency and low cost on
+  short texts; `claude-sonnet-4-6` if quality is prioritized).
+- **A single call** handles translate + correct + improve + tone via a
+  well-designed prompt that receives: text, direction (auto/forced), tone.
+- **Streaming** to show the result as it's generated.
+- **Prompt caching** for the static part of the system prompt (reduces cost and
+  latency on repeated calls).
 
-### 7.4 Stack propuesto
+### 7.4 Proposed stack
 
-- **Lenguaje:** Swift + SwiftUI (UI) + AppKit (popup flotante, status bar).
-- **Hotkeys globales:** librería tipo `HotKey` o `KeyboardShortcuts`.
-- **Almacenamiento seguro:** Keychain (API key), `UserDefaults` (preferencias).
-- **HTTP/LLM:** `URLSession` contra la API de Claude (o SDK de Anthropic).
+- **Language:** Swift + SwiftUI (UI) + AppKit (floating popup, status bar).
+- **Global hotkeys:** a library like `HotKey` or `KeyboardShortcuts`.
+- **Secure storage:** Keychain (API key), `UserDefaults` (preferences).
+- **HTTP/LLM:** `URLSession` against the Claude API (or the Anthropic SDK).
 
-> **Nota sobre alternativas:** si se prioriza velocidad de desarrollo sobre
-> cobertura total, un MVP en **Electron** o un **launcher tipo Raycast
-> extension** podría salir antes, pero la app nativa Swift da la mejor
-> experiencia y menor footprint para algo siempre-residente.
-
----
-
-## 8. Privacidad y seguridad
-
-- El texto seleccionado se envía a un servicio externo (Claude API). Comunicarlo
-  con claridad en el onboarding y los ajustes.
-- API key en Keychain, nunca en disco en texto plano ni en logs.
-- No registrar el contenido de las traducciones por defecto; historial local
-  opt-in y borrable.
-- Considerar una opción futura de **modelo local/offline** para datos sensibles.
-- Revisar los términos de retención de datos del proveedor del LLM.
+> **Note on alternatives:** if development speed is prioritized over full
+> coverage, an MVP in **Electron** or a **Raycast-style launcher extension**
+> could ship sooner, but the native Swift app gives the best experience and the
+> smallest footprint for something always-resident.
 
 ---
 
-## 9. Métricas de éxito
+## 8. Privacy and security
 
-- **Adopción de uso:** nº de traducciones/día; % que terminan en "Reemplazar".
-- **Tiempo a resultado:** latencia mediana < 2.5 s.
-- **Tasa de aceptación:** % de resultados aceptados sin re-editar.
-- **Cobertura de apps:** funciona correctamente en las top apps objetivo
+- The selected text is sent to an external service (Claude API). Communicate
+  this clearly in onboarding and settings.
+- API key in the Keychain, never on disk in plain text or in logs.
+- Don't log translation content by default; local history is opt-in and erasable.
+- Consider a future **local/offline model** option for sensitive data.
+- Review the LLM provider's data retention terms.
+
+---
+
+## 9. Success metrics
+
+- **Usage adoption:** number of translations/day; % that end in "Replace".
+- **Time to result:** median latency < 2.5s.
+- **Acceptance rate:** % of results accepted without re-editing.
+- **App coverage:** works correctly in the top target apps
   (Slack, Mail, Chrome/Docs, Notion).
-- **Satisfacción cualitativa:** ¿reemplaza el flujo de copia-pega previo?
+- **Qualitative satisfaction:** does it replace the previous copy-paste flow?
 
 ---
 
-## 10. Roadmap por fases
+## 10. Phased roadmap
 
-### Fase 0 — Validación técnica (spike)
-- Probar captura de texto vía Accessibility API + fallback portapapeles en
-  Slack, Mail, Google Docs (Chrome) y Notion.
-- Confirmar que los permisos y el hotkey global funcionan como se espera.
-- **Riesgo principal a despejar antes de invertir en producto.**
+### Phase 0 — Technical validation (spike)
+- Test text capture via Accessibility API + clipboard fallback in
+  Slack, Mail, Google Docs (Chrome) and Notion.
+- Confirm that permissions and the global hotkey work as expected.
+- **The main risk to clear before investing in a product.**
 
-### Fase 1 — MVP
-- RF1–RF9: atajo global, captura, detección de idioma, traducción + corrección,
-  popup, reemplazar/copiar, menú bar, API key segura.
-- Una sola dirección de tono (neutral).
+### Phase 1 — MVP
+- RF1–RF9: global shortcut, capture, language detection, translation +
+  correction, popup, replace/copy, menu bar, secure API key.
+- A single tone direction (neutral).
 
-### Fase 2 — Calidad de redacción
-- RF10 (tono), RF11 (variantes), RF12 (scratchpad), RF13 (modo instantáneo).
+### Phase 2 — Writing quality
+- RF10 (tone), RF11 (variants), RF12 (scratchpad), RF13 (instant mode).
 
-### Fase 3 — Personalización
-- RF14 (historial), RF15 (glosario), RF17 (perfiles por app).
+### Phase 3 — Personalization
+- RF14 (history), RF15 (glossary), RF17 (per-app profiles).
 
-### Fase 4 — Expansión
-- RF16 (más idiomas), RF19 (modelo offline).
-
----
-
-## 11. Riesgos y mitigaciones
-
-| Riesgo | Impacto | Mitigación |
-|--------|---------|------------|
-| Apps que no exponen bien la Accessibility API | Alto | Fallback robusto por portapapeles con restauración |
-| Permisos de accesibilidad confunden al usuario | Medio | Onboarding guiado paso a paso |
-| Latencia del LLM rompe el "instantáneo" | Medio | Streaming + modelo rápido (Haiku) para textos cortos |
-| Costo de API por uso | Bajo/Medio | Modelo barato por defecto, prompt caching, límites |
-| Privacidad del texto enviado | Medio | Transparencia, Keychain, opción offline futura |
-| Notarización/distribución fuera de App Store | Bajo | Firmar y notarizar; o publicar en App Store con sandbox (ojo: el sandbox limita accesibilidad) |
+### Phase 4 — Expansion
+- RF16 (more target languages), RF19 (offline model).
 
 ---
 
-## 12. Preguntas abiertas
+## 11. Risks and mitigations
 
-1. ¿Distribución vía App Store (sandbox limita accesibilidad) o fuera de ella
-   (firmada + notarizada)?
-2. ¿API key propia del usuario, o un backend propio que gestione las llamadas
-   (con tu propia clave y posible suscripción)?
-3. ¿Versión mínima de macOS a soportar?
-4. ¿Se necesita sincronizar preferencias/glosario entre dispositivos?
-5. ¿Nombre del producto?
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| Apps that don't expose the Accessibility API well | High | Robust clipboard fallback with restoration |
+| Accessibility permissions confuse the user | Medium | Step-by-step guided onboarding |
+| LLM latency breaks the "instant" feel | Medium | Streaming + fast model (Haiku) for short texts |
+| Per-use API cost | Low/Medium | Cheap default model, prompt caching, limits |
+| Privacy of the sent text | Medium | Transparency, Keychain, future offline option |
+| Notarization/distribution outside the App Store | Low | Sign and notarize; or publish on the App Store with sandbox (note: the sandbox limits accessibility) |
 
 ---
 
-## 13. Próximos pasos recomendados
+## 12. Open questions
 
-1. **Hacer el spike de Fase 0** — es lo que decide si el proyecto es viable.
-2. Definir las respuestas a las preguntas abiertas (sección 12).
-3. Diseñar el prompt del LLM y probarlo con textos reales de tus casos de uso.
-4. Maquetar el popup flotante (wireframe).
+1. Distribution via App Store (sandbox limits accessibility) or outside it
+   (signed + notarized)?
+2. User's own API key, or a custom backend that manages the calls (with your
+   own key and a possible subscription)?
+3. Minimum macOS version to support?
+4. Do preferences/glossary need to sync across devices?
+5. Product name?
+
+---
+
+## 13. Recommended next steps
+
+1. **Do the Phase 0 spike** — that's what decides if the project is viable.
+2. Define the answers to the open questions (section 12).
+3. Design the LLM prompt and test it with real texts from your use cases.
+4. Mock up the floating popup (wireframe).
